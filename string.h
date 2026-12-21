@@ -72,6 +72,9 @@ cc_bool String_Reserve(String *string, size_t size);
 cc_bool String_Resize(String *string, size_t size);
 cc_bool String_ResizeNoFill(String *string, size_t size);
 void String_ToLower(String *string);
+cc_bool String_AppendView(String *string, const StringView *other_string);
+#define String_Append(OUTPUT, INPUT) String_AppendView(OUTPUT, String_View(INPUT))
+cc_bool String_AppendCharacter(String *string, char character);
 
 #define String_View(STRING) ((const StringView*)&(STRING)->view)
 #define String_Data(STRING) ((char*)StringView_Data(String_View(STRING)))

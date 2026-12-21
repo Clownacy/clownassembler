@@ -255,8 +255,45 @@ cc_bool String_ResizeNoFill(String* const string, const size_t size)
 
 void String_ToLower(String* const string)
 {
-	char *string_pointer;
+	assert(string != NULL);
 
-	for (string_pointer = String_CStr(string); *string_pointer != '\0'; ++string_pointer)
-		*string_pointer = tolower(*string_pointer);
+	{
+		char *string_pointer;
+
+		for (string_pointer = String_CStr(string); *string_pointer != '\0'; ++string_pointer)
+			*string_pointer = tolower(*string_pointer);
+	}
+}
+
+cc_bool String_AppendView(String* const string, const StringView* const other_string)
+{
+	assert(string != NULL);
+	assert(other_string != NULL);
+
+	{
+		const size_t initial_length = String_Length(string);
+
+		if (!String_ResizeNoFill(string, initial_length + StringView_Length(other_string)))
+			return cc_false;
+
+		memcpy(&String_At(string, initial_length), StringView_Data(other_string), StringView_Length(other_string));
+
+		return cc_true;
+	}
+}
+
+cc_bool String_AppendCharacter(String* const string, const char character)
+{
+	assert(string != NULL);
+
+	{
+		const size_t initial_length = String_Length(string);
+
+		if (!String_ResizeNoFill(string, initial_length + 1))
+			return cc_false;
+
+		String_At(string, initial_length) = character;
+
+		return cc_true;
+	}
 }
