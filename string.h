@@ -56,8 +56,6 @@ size_t StringView_StrSpn(const StringView *view, const char *characters);
 void StringView_RemovePrefix(StringView *view, size_t count);
 #define StringView_RemoveSuffix(VIEW, COUNT) ((VIEW)->length -= (COUNT))
 
-#define STRING_INITIALISER(STRING_LITERAL) {STRING_VIEW_INITIALISER(STRING_LITERAL), sizeof(STRING_LITERAL) - 1}
-
 void String_CreateBlank(String *string);
 cc_bool String_CreateInternal(String *string, const char *source_1_buffer, size_t source_1_length, const char *source_2_buffer, size_t source_2_length);
 #define String_Create(OUTPUT, INPUT_BUFFER, INPUT_LENGTH) String_CreateInternal(OUTPUT, INPUT_BUFFER, INPUT_LENGTH, NULL, 0)
